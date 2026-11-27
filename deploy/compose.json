@@ -1,0 +1,76 @@
+{
+  "services": {
+    "migrate": {
+      "build": {
+        "context": "..",
+        "dockerfile": "deploy/Dockerfile"
+      },
+      "image": "pisko-tracker:1.1.0",
+      "command": [
+        "migrate"
+      ],
+      "network_mode": "host",
+      "read_only": true,
+      "tmpfs": [
+        "/tmp"
+      ],
+      "cap_drop": [
+        "ALL"
+      ],
+      "security_opt": [
+        "no-new-privileges:true"
+      ],
+      "secrets": [
+        {
+          "source": "migration_db_url",
+          "target": "database_url"
+        }
+      ]
+    },
+    "tracker": {
+      "image": "pisko-tracker:1.1.0",
+      "command": [
+        "serve"
+      ],
+      "network_mode": "host",
+      "read_only": true,
+      "tmpfs": [
+        "/tmp"
+      ],
+      "cap_drop": [
+        "ALL"
+      ],
+      "security_opt": [
+        "no-new-privileges:true"
+      ],
+      "restart": "unless-stopped",
+      "depends_on": {
+        "migrate": {
+          "condition": "service_completed_successfully"
+        }
+      },
+      "secrets": [
+        {
+          "source": "runtime_db_url",
+          "target": "database_url"
+        },
+        "owner_hash",
+        "totp_secret"
+      ]
+    }
+  },
+  "secrets": {
+    "migration_db_url": {
+      "file": "./secrets/migration_db_url"
+    },
+    "runtime_db_url": {
+      "file": "./secrets/runtime_db_url"
+    },
+    "owner_hash": {
+      "file": "./secrets/owner_hash"
+    },
+    "totp_secret": {
+      "file": "./secrets/totp_secret"
+    }
+  }
+}

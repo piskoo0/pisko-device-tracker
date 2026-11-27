@@ -1,0 +1,9 @@
+# Security review
+
+The release targets explicitly enrolled PCs with the tracker visible in Windows. Location capture requires both a local confirmation and Windows consent. The server uses Argon2 password verification and TOTP sign-in, one-time enrollment codes, scoped bearer tokens, expiring owner sessions, device revocation, and report replay deduplication. Device tokens and pending reports use DPAPI under the signed-in Windows account. USB registration stores the hash of a random 256-bit token and matches the volume serial before accepting it.
+
+The USB key is a file. A person who copies the file and clones the serial can impersonate that volume. This design cannot provide hardware attestation. Windows classifies supported drives as removable volumes. Some USB drives advertise as fixed disks and are outside this implementation. Anyone controlling the signed-in Windows session or the backend can undermine the tracker. It offers no persistence before sign-in, after uninstallation, or against deliberate tampering.
+
+Bearer credentials depend on TLS and host security. Report IDs deduplicate submission while the report is retained. Server storage and backups depend on the operator's access controls and encryption. Rate limits are per process. Geofence alerts are in-dashboard events and are evaluated on current reports that have sufficient location accuracy, so outages and uncertain positions can delay alerts. The setup executable is unsigned. No external penetration test or production PostgreSQL run was performed.
+
+OpenStreetMap map tiles are opt-in. Loading them sends viewport tile requests to OpenStreetMap. IP geolocation is disabled by default. Enabling it sends requests from the PC to the configured HTTPS provider, which can observe the PC's public IP address. A provider can return inaccurate estimates. The app does not collect passwords from the PC, personal files, keystrokes, microphone data, or camera images.

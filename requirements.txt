@@ -1,0 +1,16 @@
+fastapi
+uvicorn
+sqlalchemy
+alembic
+psycopg[binary]
+argon2-cffi
+pyotp
+qrcode[pil]
+PySide6
+keyring
+winrt-Windows.Devices.Geolocation
+winrt-Windows.Foundation
+psutil
+httpx
+pytest
+pyinstaller

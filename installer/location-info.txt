@@ -1,0 +1,11 @@
+PISKO Device Tracker
+
+This installer installs the Windows tray application for your account.
+
+After installation, open the dashboard for your private server and generate a one-time enrollment code. In PISKO Device Tracker, set the server and enroll this PC.
+
+For USB activation, insert an authorized removable USB drive and select Register USB in the tracker.
+
+Windows location access is optional. Review Settings > Privacy & security > Location, including desktop app access. Use Enable location reporting in the tracker and confirm your consent. Reporting starts when your registered USB is detected if USB activation is selected.
+
+The tracker appears in the Windows notification area. Use its tray menu to pause, resume, disable, or exit. Use the optional sign-in task to start it when you sign into your Windows account.
