@@ -11,6 +11,9 @@ release
 .env
 deploy/secrets
 **/.env*
+**/.dev.vars*
+**/.wrangler
+**/wrangler.local.jsonc
 **/secrets
 **/credentials
 **/*.key

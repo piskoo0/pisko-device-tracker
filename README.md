@@ -6,7 +6,8 @@ A private, owner-operated device tracker for Windows 11. The tray app starts tra
 - [Backend setup, dashboard, and deployment](docs/DEPLOYMENT.md)
 - [1.1.0 security review](docs/SECURITY-1.1.md)
 - [1.1.0 release validation](docs/TEST-RESULTS-1.1.md)
-- [Render deployment package](docs/RENDER-DEPLOYMENT.md)
+- [Cloudflare Workers and D1 deployment](docs/CLOUDFLARE-DEPLOYMENT.md)
+- [FastAPI Render deployment package](docs/RENDER-DEPLOYMENT.md)
 - [Cloud deployment package](docs/CLOUD-1.1.md) · [Physical QA procedure](docs/HARDWARE-1.1.md)
 
 `release/PISKO Device Tracker 1.1.0 Setup.exe` installs the Windows application. The backend and React dashboard run as a separate service. For local use, start the service on loopback, create an owner login, and enroll the PC from the dashboard.
